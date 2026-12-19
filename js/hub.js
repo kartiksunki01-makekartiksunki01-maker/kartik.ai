@@ -95,7 +95,7 @@
         <label class="lbl" for="dsh-port">Port</label><input class="input" id="dsh-port" type="number" min="1" max="65535" value="${port()}" style="width:96px;min-height:36px;padding:6px 10px">
         <a class="btn btn-sm btn-primary" id="dsh-open" href="http://127.0.0.1:${port()}" target="_blank" rel="noopener noreferrer">${K.icon('ext', 14)} Open DeepSeek Harness</a>
         <button class="btn btn-sm" id="dsh-check">${K.icon('search', 14)} Check if running</button><span class="hint" id="dsh-state"></span></div>
-        <p class="hint" style="margin:6px 0 0">Using a different port? Start it with <code>dsh web --port ${port()}</code>.</p>` : ''}
+        <p class="hint" style="margin:6px 0 0">Using a different port? Start it with <code>dsh web --port ${port()}</code>. <code>dsh web</code> opens your browser with its own sign-in link; if the Open button above shows "unauthorized", use that link from your terminal instead.</p>` : ''}
       <div class="links">${a.needs ? `<span class="tag">Needs ${U.esc(a.needs)}</span>` : ''}${a.links.map(([l, u]) => `<a class="btn btn-sm btn-ghost" href="${u}" target="_blank" rel="noopener noreferrer">${U.esc(l)} ${K.icon('ext', 13)}</a>`).join('')}</div>
     </div>`;
   }

@@ -267,13 +267,14 @@
   function renderSkills(box) {
     const on = activeSkillIds();
     box.innerHTML = `<div class="notice info" style="margin-bottom:16px">${K.icon('info')}<div><b>Skills teach every AI expert behaviour.</b> Switched-on skills are added to the instructions of every chat message, whichever model answers. You can also toggle them from the chat header.</div></div>
-      <div class="row" style="margin-bottom:14px"><button class="btn btn-primary btn-sm" id="sk-new">${K.icon('plus', 15)} New skill</button><span class="hint">${on.length} active</span></div>
+      <div class="row" style="margin-bottom:14px"><button class="btn btn-primary btn-sm" id="sk-new">${K.icon('plus', 15)} New skill</button><button class="btn btn-sm" id="sk-import">${K.icon('upload', 15)} Import skill (.md)</button><span class="hint">${on.length} active</span></div>
       <div class="prompt-grid">${allSkills().map((k) => `<div class="card prompt-card" data-id="${k.id}">
         <div class="row" style="justify-content:space-between"><span class="tag ${on.includes(k.id) ? 'new' : ''}">${K.icon(k.icon || 'layers', 13)} ${on.includes(k.id) ? 'Active' : 'Off'}</span>
         ${k.id.startsWith('s') && customSkills.includes(k) ? `<span class="row" style="gap:2px"><button class="mini" data-a="edit">${K.icon('pencil', 14)}</button><button class="mini" data-a="del">${K.icon('trash', 14)}</button></span>` : ''}</div>
         <h4>${U.esc(k.name)}</h4><p>${U.esc(k.desc || k.prompt)}</p>
         <label class="check"><input type="checkbox" data-a="toggle" ${on.includes(k.id) ? 'checked' : ''}> Use in chats</label></div>`).join('')}</div>`;
     box.querySelector('#sk-new').addEventListener('click', () => editSkill(null, () => renderSkills(box)));
+    box.querySelector('#sk-import').addEventListener('click', () => importSkillFile(() => renderSkills(box)));
     box.querySelectorAll('.prompt-card').forEach((c) => c.addEventListener('click', async (e) => {
       const a = e.target.closest('[data-a]');
       if (!a) return;
@@ -288,19 +289,69 @@
       }
     }));
   }
-  function editSkill(k, after) {
+  const SKILL_MAX = 12000; // characters: an active skill is sent with every message
+  /** Reads a skill written as Markdown: optional `---` front matter with name / description, then the instructions. */
+  function parseSkillMd(text) {
+    const src = String(text || '').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    const meta = {};
+    let body = src;
+    const fm = /^---\n([\s\S]*?)\n---[ \t]*(?:\n|$)/.exec(src);
+    if (fm) {
+      body = src.slice(fm[0].length);
+      fm[1].split('\n').forEach((line) => {
+        const kv = /^([A-Za-z_][\w-]*):[ \t]*(.*)$/.exec(line);
+        if (kv) meta[kv[1].toLowerCase()] = kv[2].trim().replace(/^(["'])(.*)\1$/, '$2');
+      });
+    }
+    body = body.trim();
+    let name = meta.name || '';
+    if (!name) { const h = /^#[ \t]+(.+)$/m.exec(body); name = h ? h[1].trim() : ''; }
+    return { name: name.slice(0, 80), desc: (meta.description || '').slice(0, 240), prompt: body };
+  }
+  function importSkillFile(after) {
+    const inp = Object.assign(document.createElement('input'), { type: 'file', accept: '.md,.markdown,.txt,text/markdown,text/plain', hidden: true });
+    inp.addEventListener('change', async () => {
+      const f = inp.files[0];
+      inp.remove();
+      if (!f) return;
+      if (f.size > 200 * 1024) { U.toast('That file is too big to be a skill (over 200 KB).', 'warn', 5000); return; }
+      try {
+        const sk = parseSkillMd(await U.readText(f));
+        if (!sk.prompt) { U.toast('That file has no text to use as a skill.', 'warn', 5000); return; }
+        if (!sk.name) sk.name = f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim().slice(0, 80);
+        editSkill(null, after, sk); // shown for review first: nothing is saved until the user presses Save
+      } catch (err) { U.toast('Could not read that file: ' + err.message, 'error', 6000); }
+    });
+    document.body.appendChild(inp);
+    inp.click();
+  }
+  function editSkill(k, after, prefill) {
     const isNew = !k;
-    k = k || { id: U.uid('s'), name: '', desc: '', prompt: '', icon: 'layers' };
-    const body = U.el(`<div><div class="field"><label for="se-n">Skill name</label><input class="input" id="se-n" value="${U.esc(k.name)}" placeholder="e.g. Instagram Reels Coach"></div>
+    k = k || Object.assign({ id: U.uid('s'), name: '', desc: '', prompt: '', icon: 'layers' }, prefill || {});
+    // Saved skills keep "Name: " in front of their text; don't show it again while editing (it would double on every save).
+    const raw = !isNew && k.prompt.startsWith(k.name + ': ') ? k.prompt.slice(k.name.length + 2) : k.prompt;
+    const body = U.el(`<div>${prefill ? `<div class="notice info" style="margin-bottom:12px">${K.icon('info')}<div>Review this imported skill. Karthik AI adds its text to the AI's instructions — it can't give the AI new tools, so a skill that calls tools (like <code>flow_*</code>) only works in the app it was written for.</div></div>` : ''}
+      <div class="field"><label for="se-n">Skill name</label><input class="input" id="se-n" value="${U.esc(k.name)}" placeholder="e.g. Instagram Reels Coach"></div>
       <div class="field"><label for="se-d">Short description</label><input class="input" id="se-d" value="${U.esc(k.desc)}"></div>
-      <div class="field"><label for="se-p">Instructions for the AI</label><textarea class="input" id="se-p" rows="8" placeholder="When the user asks about…, always…">${U.esc(k.prompt)}</textarea></div></div>`);
+      <div class="field"><label for="se-p">Instructions for the AI</label><textarea class="input" id="se-p" rows="8" placeholder="When the user asks about…, always…">${U.esc(raw)}</textarea>
+        <span class="hint" id="se-count"></span></div></div>`);
+    const countEl = body.querySelector('#se-count');
+    const ta = body.querySelector('#se-p');
+    const drawCount = () => {
+      const n = ta.value.length;
+      countEl.textContent = `${U.fmtInt(n)} / ${U.fmtInt(SKILL_MAX)} characters${n > 3000 ? ' — long skills are sent with every message when switched on, so they use more tokens.' : ''}`;
+      countEl.style.color = n > SKILL_MAX ? 'var(--danger)' : '';
+    };
+    ta.addEventListener('input', drawCount);
+    drawCount();
     U.modal({
-      title: isNew ? 'New skill' : 'Edit skill', body,
+      title: isNew ? (prefill ? 'Import skill' : 'New skill') : 'Edit skill', body,
       actions: [{ label: 'Cancel' }, {
         label: 'Save', kind: 'primary', onClick: () => {
           const n = body.querySelector('#se-n').value.trim();
           const pr = body.querySelector('#se-p').value.trim();
           if (!n || !pr) { U.toast('Add a name and instructions', 'warn'); return false; }
+          if (pr.length > SKILL_MAX) { U.toast(`This skill is too long (${U.fmtInt(pr.length)} characters). Keep it under ${U.fmtInt(SKILL_MAX)}.`, 'warn', 6000); return false; }
           Object.assign(k, { name: n, desc: body.querySelector('#se-d').value.trim(), prompt: `${n}: ${pr}` });
           if (isNew) customSkills.push(k);
           S.set('skills.custom', customSkills);
