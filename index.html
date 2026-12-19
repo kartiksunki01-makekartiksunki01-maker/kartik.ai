@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' file: https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' file: https://accounts.google.com/gsi/style; img-src 'self' data: blob: file: https://*.googleusercontent.com; media-src 'self' data: blob: https:; connect-src 'self' https: http://127.0.0.1:* http://localhost:* data: blob:; frame-src 'self' file: https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0c0d10">
+<meta name="description" content="Karthik AI — chat with Claude, ChatGPT, Gemini, DeepSeek and free open-source models in one place, create images and videos, prompts, skills and agents.">
+<title>Karthik AI</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/boot.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">K</div>
+      <div class="brand-text"><b>Karthik AI</b><span>All your AIs in one place</span></div>
+      <button class="icon-btn only-mobile" data-menu-close aria-label="Close menu"><span data-icon="x"></span></button>
+    </div>
+    <button class="btn btn-primary new-chat" id="new-chat"><span data-icon="plus" data-size="17"></span> New chat</button>
+    <nav class="nav" aria-label="Sections">
+      <a href="#chat" data-nav="chat"><span data-icon="chat"></span>Chat</a>
+      <a href="#studio" data-nav="studio"><span data-icon="image"></span>Image Studio</a>
+      <a href="#video" data-nav="video"><span data-icon="film"></span>Video Studio</a>
+      <a href="#prompts" data-nav="prompts"><span data-icon="sparkles"></span>Prompts &amp; Skills</a>
+      <a href="#agents" data-nav="agents"><span data-icon="terminal"></span>Agents &amp; Apps</a>
+      <a href="#usage" data-nav="usage"><span data-icon="gauge"></span>Usage &amp; Limits</a>
+      <a href="#signin" data-nav="signin"><span data-icon="key"></span>Sign in</a>
+      <a href="#connect" data-nav="connect"><span data-icon="plug"></span>Connections</a>
+    </nav>
+    <div class="side-label"><span>Chats</span></div>
+    <div class="side-search"><span data-icon="search" data-size="15"></span><input id="chat-search" type="search" placeholder="Search chats" aria-label="Search chats"></div>
+    <div class="chat-list" id="chat-list"></div>
+    <div class="side-foot">
+      <div class="status-dots" id="status-dots" aria-label="Connected AIs"></div>
+      <button class="icon-btn" id="cmdk-btn" title="Command palette (Ctrl+K)" aria-label="Command palette"><span data-icon="command" data-size="17"></span></button>
+      <button class="icon-btn" id="theme-btn" aria-label="Switch theme"><span data-icon="sun" data-size="17"></span></button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <!-- Chat -->
+    <section class="view" id="view-chat" data-view="chat" aria-label="Chat">
+      <div class="topbar">
+        <button class="icon-btn only-mobile" data-menu aria-label="Open menu"><span data-icon="menu"></span></button>
+        <button class="model-btn" id="model-btn" aria-label="Choose AI model"></button>
+        <select class="input select persona-sel" id="persona-select" aria-label="Persona"></select>
+        <span class="spacer"></span>
+        <button class="pill" id="skills-btn" aria-label="Skills"></button>
+        <button class="pill" id="council-btn" aria-label="AI Council"></button>
+        <button class="icon-btn hide-mobile" id="chat-export" title="Export chat as Markdown" aria-label="Export chat"><span data-icon="download" data-size="17"></span></button>
+        <button class="icon-btn" id="new-chat-top" title="New chat (Ctrl+Shift+O)" aria-label="New chat"><span data-icon="pencil" data-size="17"></span></button>
+      </div>
+      <div class="messages" id="messages"></div>
+      <div class="composer-wrap">
+        <div class="composer">
+          <div class="chips" id="attach-chips"></div>
+          <textarea id="input" rows="1" placeholder="Message Karthik AI…  (+ for files, camera, video)" aria-label="Message"></textarea>
+          <div class="composer-row">
+            <button class="icon-btn plus-btn" id="plus-btn" aria-label="Add files, photos, video, camera and more" title="Add files, photos, video, camera…"><span data-icon="plus"></span></button>
+            <button class="icon-btn" id="prompt-pick" aria-label="Insert a saved prompt" title="Prompt library"><span data-icon="book"></span></button>
+            <button class="icon-btn" id="magic-btn" aria-label="Magic prompt: improve what I typed" title="✨ Magic prompt — improve what you typed"><span data-icon="sparkles"></span></button>
+            <span class="spacer"></span>
+            <button class="icon-btn" id="mic-btn" aria-label="Voice typing" title="Voice typing"><span data-icon="mic"></span></button>
+            <button class="send-btn" id="send-btn" aria-label="Send" disabled><span data-icon="send"></span></button>
+          </div>
+        </div>
+        <div class="composer-note" id="composer-note"></div>
+      </div>
+      <div class="drop-overlay" id="drop-overlay">Drop files to attach</div>
+    </section>
+
+    <!-- Other sections: each module renders into its #view-* element -->
+    <section class="view" id="sec-studio" data-view="studio" aria-label="Image Studio" hidden>
+      <div class="mbar"><button class="icon-btn" data-menu aria-label="Open menu"><span data-icon="menu"></span></button><b>Image Studio</b></div>
+      <div class="view-body" id="view-studio"></div>
+    </section>
+    <section class="view" id="sec-video" data-view="video" aria-label="Video Studio" hidden>
+      <div class="mbar"><button class="icon-btn" data-menu aria-label="Open menu"><span data-icon="menu"></span></button><b>Video Studio</b></div>
+      <div class="view-body" id="view-video"></div>
+    </section>
+    <section class="view" id="sec-prompts" data-view="prompts" aria-label="Prompts and skills" hidden>
+      <div class="mbar"><button class="icon-btn" data-menu aria-label="Open menu"><span data-icon="menu"></span></button><b>Prompts &amp; Skills</b></div>
+      <div class="view-body" id="view-prompts"></div>
+    </section>
+    <section class="view" id="sec-agents" data-view="agents" aria-label="Agents and apps" hidden>
+      <div class="mbar"><button class="icon-btn" data-menu aria-label="Open menu"><span data-icon="menu"></span></button><b>Agents &amp; Apps</b></div>
+      <div class="view-body" id="view-agents"></div>
+    </section>
+    <section class="view" id="sec-usage" data-view="usage" aria-label="Usage and limits" hidden>
+      <div class="mbar"><button class="icon-btn" data-menu aria-label="Open menu"><span data-icon="menu"></span></button><b>Usage &amp; Limits</b></div>
+      <div class="view-body" id="view-usage"></div>
+    </section>
+    <section class="view" id="sec-signin" data-view="signin" aria-label="Sign in" hidden>
+      <div class="mbar"><button class="icon-btn" data-menu aria-label="Open menu"><span data-icon="menu"></span></button><b>Sign in</b></div>
+      <div class="view-body" id="view-signin"></div>
+    </section>
+    <section class="view" id="sec-connect" data-view="connect" aria-label="Connections and settings" hidden>
+      <div class="mbar"><button class="icon-btn" data-menu aria-label="Open menu"><span data-icon="menu"></span></button><b>Connections</b></div>
+      <div class="view-body" id="view-connect"></div>
+    </section>
+  </main>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<noscript><p style="padding:20px">Karthik AI needs JavaScript turned on.</p></noscript>
+
+<script src="js/util.js" defer></script>
+<script src="js/icons.js" defer></script>
+<script src="js/store.js" defer></script>
+<script src="js/markdown.js" defer></script>
+<script src="js/providers.js" defer></script>
+<script src="js/usage.js" defer></script>
+<script src="js/attachments.js" defer></script>
+<script src="js/prompts.js" defer></script>
+<script src="js/chat.js" defer></script>
+<script src="js/studio.js" defer></script>
+<script src="js/video.js" defer></script>
+<script src="js/hub.js" defer></script>
+<script src="js/settings.js" defer></script>
+<script src="js/auth.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

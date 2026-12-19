@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview</title>
+<style>html,body{height:100%;margin:0}body{display:grid;place-items:center;font:15px system-ui,sans-serif;color:#667}</style>
+</head>
+<body>
+<p id="msg">Loading preview…</p>
+<script>
+/* Karthik AI code preview. This page is shown inside a sandboxed iframe (no same-origin access),
+   so code written by an AI can run here without reaching your keys, chats or the app page. */
+(function () {
+  var expected = new URL(location.href).origin;
+  var opaque = (window.origin || self.origin) === 'null';
+  if (!opaque && expected !== 'null') {
+    document.getElementById('msg').textContent = 'This preview only works inside Karthik AI.';
+    return;
+  }
+  window.addEventListener('message', function (e) {
+    if (e.source !== window.parent || e.origin !== expected) return;
+    var d = e.data;
+    if (!d || d.type !== 'kai-preview' || typeof d.html !== 'string') return;
+    var html = d.html;
+    if (!/<(html|head|body)[\s>]|<!doctype/i.test(html)) {
+      html = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>' + html + '</body></html>';
+    }
+    document.open();
+    document.write(html);
+    document.close();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "Karthik AI",
+  "short_name": "Karthik AI",
+  "description": "All your AIs in one place: chat with Claude, ChatGPT, Gemini and open-source models, make images and videos, prompts, skills and agents.",
+  "start_url": "./#chat",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c0d10",
+  "theme_color": "#0c0d10",
+  "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
