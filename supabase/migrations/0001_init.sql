@@ -411,7 +411,7 @@ begin
   if char_length(p_password) < 10 then return app.err('WEAK_PASSWORD'); end if;
   insert into app.admins(username, password_hash) values (v_user, extensions.crypt(p_password, extensions.gen_salt('bf', 12)))
   returning id into v_admin;
-  delete from app.admin_setup;
+  delete from app.admin_setup where code_hash is not null;
   return jsonb_build_object('ok', true, 'token', app.new_session(null, v_admin, interval '12 hours'));
 end $$;
 

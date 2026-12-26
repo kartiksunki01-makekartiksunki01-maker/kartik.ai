@@ -24,6 +24,7 @@ for step in agent.plan():
   theme: "midnight",
   speed: 34,
   credit: false,
+  zoom: 1.5,
 };
 
 export function HeroDemo() {

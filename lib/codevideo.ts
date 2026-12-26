@@ -14,6 +14,7 @@ export type CVOptions = {
   theme: CVTheme;
   speed: number; // characters per second (code) or seconds per step (workflow)
   credit: boolean;
+  zoom?: number; // enlarges everything (used by the small hero preview)
 };
 
 export const SIZES: Record<CVFormat, [number, number]> = {
@@ -140,7 +141,7 @@ function credit(ctx: CanvasRenderingContext2D, o: CVOptions, W: number, H: numbe
 export function drawFrame(ctx: CanvasRenderingContext2D, o: CVOptions, t: number) {
   const [W, H] = SIZES[o.format];
   const th = THEMES[o.theme];
-  const unit = Math.min(W, H) / 40;
+  const unit = (Math.min(W, H) / 40) * (o.zoom ?? 1);
   background(ctx, W, H, th);
   const top = titleBlock(ctx, o, W, unit * 3.2, unit, th, t);
   if (o.mode === "workflow") drawWorkflow(ctx, o, t, W, H, unit, top, th);
