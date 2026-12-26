@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://shriai.vercel.app"),
+  metadataBase: new URL("https://shriai-kartik.vercel.app"),
   title: { default: "Shri.ai — Free AI tools and Premium AI skills", template: "%s · Shri.ai" },
   description: "Build AI agents, edit videos and turn code into videos for free with no account. Unlock Premium AI skills for ₹59 a month.",
   openGraph: { title: "Shri.ai", description: "Free AI tools and Premium AI skills for ₹59 a month.", type: "website" },

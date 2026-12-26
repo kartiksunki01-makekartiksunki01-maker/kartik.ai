@@ -1,6 +1,8 @@
 # Shri.ai — Premium AI Tools & Agentic Skills Platform
 
-Live site: **https://shriai.vercel.app** · Admin: **https://shriai.vercel.app/kartik**
+Live site: **https://shriai-kartik.vercel.app** · Admin: **https://shriai-kartik.vercel.app/kartik**
+
+(`shriai.vercel.app` already belongs to another Vercel user, so the project uses `shriai-kartik.vercel.app`.)
 
 Built with Next.js 16 (TypeScript, Tailwind CSS 4), Supabase Postgres (free plan) and Vercel.
 
@@ -72,8 +74,13 @@ Then open `/kartik`, enter the code, and choose your own username and password. 
 
 ## Deploy
 
-The Vercel project `shriai` is linked to this GitHub repo: every push to `main` deploys automatically.
-Region is set to `dub1` (next to the Supabase database in eu-west-1).
+Vercel project: `shriai` (team Kartik). Region `dub1`, next to the Supabase database in eu-west-1.
+
+The first deployment was uploaded directly because the Vercel account is not yet connected to GitHub.
+To get automatic deploys on every push: Vercel → Account Settings → Authentication → connect GitHub,
+then Project `shriai` → Settings → Git → connect `kartik.ai`.
+
+Testing report: `docs/TESTING.md`.
 
 ## Adding course files
 
