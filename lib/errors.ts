@@ -1,0 +1,38 @@
+const MESSAGES: Record<string, string> = {
+  RATE_LIMIT: "Too many attempts. Wait a few minutes and try again.",
+  INVALID_NAME: "Enter your full name (2–80 characters).",
+  INVALID_MOBILE: "Enter a valid 10-digit Indian mobile number.",
+  EMAIL_REQUIRED: "Email address is required.",
+  INVALID_EMAIL: "Enter a valid email address.",
+  WEAK_PASSWORD: "Use at least 8 characters with letters and numbers.",
+  PASSWORD_TOO_LONG: "Password is too long. Use up to 72 characters.",
+  MOBILE_TAKEN: "This mobile number already has an account. Log in instead.",
+  EMAIL_TAKEN: "This email already has an account. Log in instead.",
+  ALREADY_REGISTERED: "An account with these details already exists.",
+  INVALID_CREDENTIALS: "Mobile, email or User ID and password don't match.",
+  UNAUTHORIZED: "Your session has ended. Log in again.",
+  INVALID_UPI_REF: "UPI reference (UTR) must be the 12-digit number from your payment app.",
+  DUPLICATE_REF: "This UPI reference has already been submitted.",
+  SUSPENDED: "This account is suspended. Contact support.",
+  NOT_PREMIUM: "Premium is not active on this account yet.",
+  WRONG_PASSWORD: "Current password is incorrect.",
+  INVALID_CONTACT: "Enter a phone number or email we can reply to.",
+  INVALID_MESSAGE: "Write a message between 5 and 2000 characters.",
+  ADMIN_EXISTS: "An admin account already exists. Log in instead.",
+  INVALID_SETUP_CODE: "Setup code is incorrect or has expired.",
+  INVALID_USERNAME: "Username: 3–32 lowercase letters, numbers, dot, dash or underscore.",
+  NOT_FOUND: "Record not found.",
+  NOT_REVIEWABLE: "This payment has no UPI reference yet or was already reviewed.",
+  INVALID_ACTION: "Unknown action.",
+  INVALID_SETTING: "That setting value is not allowed.",
+  INVALID_URL: "Course links must start with https://",
+  BAD_ORIGIN: "Request blocked. Reload the page and try again.",
+  BAD_REQUEST: "Some fields are missing.",
+  SERVER_NOT_CONFIGURED: "The server is not connected to the database yet.",
+  SERVER_ERROR: "Something went wrong on the server. Try again.",
+  NETWORK: "Could not reach the database. Check your connection and try again.",
+};
+
+export function errorMessage(code: string | undefined): string {
+  return (code && MESSAGES[code]) || "Something went wrong. Try again.";
+}
