@@ -16,7 +16,7 @@ export function MobileMenu({ items, signedIn }: { items: Item[]; signedIn: boole
   }, [open]);
 
   return (
-    <div className="lg:hidden">
+    <div className="site-menu lg:hidden">
       <button
         type="button"
         className="btn btn-line btn-sm px-3"

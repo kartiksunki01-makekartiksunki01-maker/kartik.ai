@@ -19,14 +19,14 @@ export async function SiteHeader() {
         <Link href="/" aria-label="Shri.ai home" className="shrink-0">
           <Wordmark />
         </Link>
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+        <nav className="site-nav hidden items-center gap-1 lg:flex" aria-label="Main">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} className="rounded-full px-3.5 py-2 text-[0.94rem] text-mist transition-colors hover:text-ivory">
               {n.label}
             </Link>
           ))}
         </nav>
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="site-actions hidden items-center gap-2 lg:flex">
           {signedIn ? (
             <Link href="/dashboard" className="btn btn-line btn-sm">Dashboard</Link>
           ) : (
