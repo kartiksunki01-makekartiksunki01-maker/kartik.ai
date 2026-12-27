@@ -1,8 +1,7 @@
 # Shri.ai — Premium AI Tools & Agentic Skills Platform
 
-Live site: **https://shriai-kartik.vercel.app** · Admin: **https://shriai-kartik.vercel.app/kartik**
+Live site: **https://raceorise.vercel.app** · Admin: **https://raceorise.vercel.app/kartik**
 
-(`shriai.vercel.app` already belongs to another Vercel user, so the project uses `shriai-kartik.vercel.app`.)
 
 Built with Next.js 16 (TypeScript, Tailwind CSS 4), Supabase Postgres (free plan) and Vercel.
 
@@ -85,3 +84,11 @@ Testing report: `docs/TESTING.md`.
 ## Adding course files
 
 Admin → Settings → Course files. Paste a public `https://` link (for example Google Drive, "Anyone with the link") for the free course and each Premium skill. Paid links are only returned to members with an active subscription.
+
+## Android app (`android/`)
+
+A small WebView app for the public site (`/kartik` is not opened inside it). The built file is
+`downloads/RaceOrRise.apk`; the "Download Android app" button links to it on GitHub.
+
+Rebuild with `KEYSTORE=... KEYPASS=... android/build.sh`. Use the same keystore every time,
+and raise `versionCode` in the manifest, or phones will refuse the update. Never commit the keystore.

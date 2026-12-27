@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AppDownload } from "@/components/AppDownload";
 import { HeroDemo } from "@/components/HeroDemo";
 import { PREMIUM_SKILLS } from "@/lib/content";
 
@@ -17,6 +18,7 @@ export default function Home() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/tools" className="btn btn-gold">Open free tools</Link>
             <Link href="/pricing" className="btn btn-line">See Premium</Link>
+            <AppDownload className="btn btn-line" />
           </div>
           <p className="mt-6 text-sm text-dusk">Free tools need no sign-up. Premium is paid by UPI and switched on after verification.</p>
         </div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AppDownload } from "./AppDownload";
 import { Wordmark } from "./Logo";
 
 export function SiteFooter() {
@@ -10,6 +11,7 @@ export function SiteFooter() {
           <p className="mt-4 text-sm text-mist">
             Free AI tools you can open and use right away, and premium skills for ₹59 a month.
           </p>
+          <AppDownload className="btn btn-line btn-sm mt-5" />
         </div>
         <FooterCol title="Free tools" links={[["/tools/agent-builder", "AI agent builder"], ["/tools/video-editor", "Video editor"], ["/tools/video-generation", "Code & workflow videos"]]} />
         <FooterCol title="Premium" links={[["/pricing", "Pricing"], ["/premium", "Premium skills"], ["/roadmap", "SI roadmap"], ["/dashboard", "My account"]]} />
