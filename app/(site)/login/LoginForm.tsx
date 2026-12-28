@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { PasswordField } from "@/components/PasswordField";
@@ -34,7 +35,9 @@ export function LoginForm({ next }: { next: string }) {
       <button type="submit" className="btn btn-gold w-full" disabled={busy}>
         {busy ? <><span className="spinner" /> Logging in…</> : "Log in"}
       </button>
-      <p className="text-xs text-dusk">Forgot your password? Message support from the Contact page with your User ID and registered mobile number.</p>
+      <p className="text-center text-sm">
+        <Link href="/forgot" className="font-semibold text-gold-300 hover:text-gold-200">Forgot password?</Link>
+      </p>
     </form>
   );
 }

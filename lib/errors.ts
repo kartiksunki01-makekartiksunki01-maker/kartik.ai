@@ -26,6 +26,8 @@ const MESSAGES: Record<string, string> = {
   INVALID_ACTION: "Unknown action.",
   INVALID_SETTING: "That setting value is not allowed.",
   INVALID_URL: "Course links must start with https://",
+  INVALID_CODE: "That code is wrong or has expired. Ask for a new one.",
+  MAIL_NOT_CONFIGURED: "Reset by email isn’t switched on yet. Contact support.",
   BAD_ORIGIN: "Request blocked. Reload the page and try again.",
   BAD_REQUEST: "Some fields are missing.",
   SERVER_NOT_CONFIGURED: "The server is not connected to the database yet.",

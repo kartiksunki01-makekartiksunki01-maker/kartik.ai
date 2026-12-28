@@ -92,3 +92,8 @@ A small WebView app for the public site (`/kartik` is not opened inside it). The
 
 Rebuild with `KEYSTORE=... KEYPASS=... android/build.sh`. Use the same keystore every time,
 and raise `versionCode` in the manifest, or phones will refuse the update. Never commit the keystore.
+
+## Forgot password
+
+`/forgot` emails a 6-digit code (10 minutes, 5 tries). Set `GMAIL_USER`, `GMAIL_APP_PASSWORD` and
+`RESET_SERVER_SECRET` on Vercel, then redeploy. Members without an email: Admin → Users → Reset password.

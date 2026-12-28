@@ -6,7 +6,7 @@ export default function PrivacyPage() {
   return (
     <div className="wrap max-w-3xl py-14 md:py-20 prose-legal">
       <h1 className="text-4xl md:text-5xl">Privacy policy</h1>
-      <p className="mt-3 text-sm">Last updated: 26 December 2026</p>
+      <p className="mt-3 text-sm">Last updated: 28 December 2026</p>
       <h2>What we collect</h2>
       <ul>
         <li><strong>Free tools:</strong> nothing. The agent builder, video editor and code video generator run in your browser. Your videos, code and drafts stay on your device.</li>
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       <h2>What we don’t collect</h2>
       <p>We never ask for or store card numbers, bank account numbers, UPI PINs or OTPs. Payments happen inside your own UPI app.</p>
       <h2>Passwords</h2>
-      <p>Passwords are stored only as bcrypt hashes. Nobody, including the admin, can read your password.</p>
+      <p>Passwords are stored only as bcrypt hashes. Nobody, including the admin, can read your password. If you forget it, we email a reset code (sent through Gmail) to the address on your account, or an admin sets a temporary password for you.</p>
       <h2>Cookies</h2>
       <p>We use one essential cookie to keep you logged in. We don’t use advertising or tracking cookies.</p>
       <h2>Where data is stored</h2>

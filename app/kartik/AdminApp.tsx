@@ -196,14 +196,23 @@ function UsersTab({ call, notify }: { call: Call; notify: Notify }) {
     return () => { live = false; };
   }, [call, search, key]);
 
+  const [temp, setTemp] = useState<{ name: string; password: string } | null>(null);
+
   async function act(id: string, op: string) {
+    if (op === "reset") {
+      const r = await call({ action: "reset_password", member_id: id });
+      setConfirm(null);
+      if (r.ok) setTemp({ name: String(r.name), password: String(r.password) });
+      else notify(false, r.message || "Failed");
+      return;
+    }
     const r = await call({ action: "subscription", member_id: id, op, days: 30 });
     setConfirm(null);
     notify(r.ok, r.ok ? (op === "activate" ? "Premium activated for 30 more days." : op === "suspend" ? "Account suspended." : "Suspension removed.") : r.message || "Failed");
     load(q);
   }
 
-  const label = (op: string) => (op === "activate" ? "Activate 30 days" : op === "suspend" ? "Suspend" : "Remove suspension");
+  const label = (op: string) => (op === "reset" ? "Reset password" : op === "activate" ? "Activate 30 days" : op === "suspend" ? "Suspend" : "Remove suspension");
 
   return (
     <div>
@@ -212,6 +221,17 @@ function UsersTab({ call, notify }: { call: Call; notify: Notify }) {
         <button type="submit" className="btn btn-gold btn-sm">Search</button>
         {q && <button type="button" className="btn btn-line btn-sm" onClick={() => { setQ(""); load(""); }}>Clear</button>}
       </form>
+      {temp && (
+        <div className="glass mt-6 p-5" role="status">
+          <p className="text-ivory">New temporary password for <strong>{temp.name}</strong></p>
+          <p className="kbd-code mt-2 text-2xl text-gold-200">{temp.password}</p>
+          <p className="mt-2 text-sm text-mist">Shown only once. Give it to the member yourself, after checking it is really them. Ask them to change it from their dashboard.</p>
+          <div className="mt-3 flex gap-2">
+            <button type="button" className="btn btn-gold btn-sm" onClick={async () => notify(await copyText(temp.password), "Password copied")}>Copy</button>
+            <button type="button" className="btn btn-line btn-sm" onClick={() => setTemp(null)}>Done</button>
+          </div>
+        </div>
+      )}
       {rows === null ? <p className="mt-6 text-mist">Loading…</p> : rows.length === 0 ? (
         <div className="glass-quiet mt-6 p-8 text-center text-mist">No users found.</div>
       ) : (
@@ -240,6 +260,7 @@ function UsersTab({ call, notify }: { call: Call; notify: Notify }) {
                       </div>
                     ) : (
                       <div className="flex flex-wrap gap-2">
+                        <button type="button" className="btn btn-line btn-sm" onClick={() => setConfirm({ id: m.id, op: "reset", name: m.full_name })}>Reset password</button>
                         {m.sub_status !== "suspended" && <button type="button" className="btn btn-line btn-sm" onClick={() => setConfirm({ id: m.id, op: "activate", name: m.full_name })}>Activate 30 days</button>}
                         {m.sub_status !== "suspended" ? (
                           <button type="button" className="btn btn-line btn-sm" onClick={() => setConfirm({ id: m.id, op: "suspend", name: m.full_name })}>Suspend</button>
